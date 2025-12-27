@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Human Review Dashboard</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f4f8;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h2 {
+    color: #1e3a8a;
+    margin-bottom: 20px;
+  }
+
+  button {
+    background-color: #1e3a8a;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 20px;
+    transition: background 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #3b82f6;
+  }
+
+  #list {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  #list li {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  #list li b {
+    font-size: 16px;
+  }
+
+  #list button {
+    background-color: #10b981;
+    margin-top: 10px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  #list button:hover {
+    background-color: #34d399;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 12px 0;
+  }
+</style>
+</head>
+<body>
+
+<h2>Human Review Dashboard</h2>
+<button onclick="load()">Refresh</button>
+<ul id="list"></ul>
+
+<script>
+async function load() {
+  const res = await fetch("/api/leads");
+  const leads = await res.json();
+
+  list.innerHTML = "";
+
+  leads.forEach(l => {
+    if (l.status === "HUMAN_REVIEW") {
+      list.innerHTML += `
+        <li>
+          <b>${l.email}</b><br/>
+          ${l.ai.reasoning}<br/>
+          <button onclick="convert('${l.id}')">Convert</button>
+          <hr/>
+        </li>`;
+    }
+  });
+}
+
+async function convert(id) {
+  await fetch(`/api/convert/${id}`, { method: "POST" });
+  alert("Converted");
+  load();
+}
+
+load();
+</script>
+
+</body>
+</html>

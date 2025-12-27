@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f4f8;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h2 {
+    color: #1e3a8a;
+    margin-bottom: 20px;
+  }
+
+  form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  button {
+    background-color: #1e3a8a;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #3b82f6;
+  }
+</style>
+</head>
+<body>
+
+<h2>Contact Us</h2>
+<form onsubmit="submitLead(event)">
+  <input placeholder="Name" id="name" required />
+  <input placeholder="Email" id="email" required />
+  <textarea placeholder="Message" id="message"></textarea>
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+async function submitLead(e) {
+  e.preventDefault();
+
+  await fetch("/api/leads", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: name.value,
+      email: email.value,
+      message: message.value
+    })
+  });
+
+  alert("Submitted!");
+  name.value = "";
+  email.value = "";
+  message.value = "";
+}
+</script>
+
+</body>
+</html>
